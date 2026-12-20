@@ -497,6 +497,44 @@ def answer_general_with_gemini(question, history=None):
 
                 time.sleep(retry_delay)
 
+            except TimeoutError:
+                if attempt == 2:
+                    raise
+
+                retry_delay = 2 ** attempt
+
+                print(
+                    "GEMINI_RETRY=TIMEOUT"
+                    + "|attempt="
+                    + str(attempt + 1)
+                    + "|next_delay="
+                    + str(retry_delay)
+                    + "s|model="
+                    + GEMINI_MODEL,
+                    flush=True,
+                )
+
+                time.sleep(retry_delay)
+
+            except urllib.error.URLError as exc:
+                if attempt == 2:
+                    raise
+
+                retry_delay = 2 ** attempt
+
+                print(
+                    "GEMINI_RETRY=URLERROR"
+                    + "|attempt="
+                    + str(attempt + 1)
+                    + "|next_delay="
+                    + str(retry_delay)
+                    + "s|model="
+                    + GEMINI_MODEL,
+                    flush=True,
+                )
+
+                time.sleep(retry_delay)
+
         candidates = data.get("candidates") or []
 
         if not candidates:
