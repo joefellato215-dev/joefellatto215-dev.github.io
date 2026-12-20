@@ -3,6 +3,7 @@ from flask_cors import CORS
 import os
 import re
 import json
+import time
 import urllib.error
 import urllib.request
 
@@ -461,10 +462,40 @@ def answer_general_with_gemini(question, history=None):
     )
 
     try:
-        with urllib.request.urlopen(request, timeout=45) as response:
-            data = json.loads(
-                response.read().decode("utf-8")
-            )
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(
+                    request,
+                    timeout=15,
+                ) as response:
+                    data = json.loads(
+                        response.read().decode("utf-8")
+                    )
+                break
+
+            except urllib.error.HTTPError as exc:
+                if exc.code != 503 or attempt == 2:
+                    raise
+
+                try:
+                    exc.read()
+                except Exception:
+                    pass
+
+                retry_delay = 2 ** attempt
+
+                print(
+                    "GEMINI_RETRY=HTTP503"
+                    + "|attempt="
+                    + str(attempt + 1)
+                    + "|next_delay="
+                    + str(retry_delay)
+                    + "s|model="
+                    + GEMINI_MODEL,
+                    flush=True,
+                )
+
+                time.sleep(retry_delay)
 
         candidates = data.get("candidates") or []
 
