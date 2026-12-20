@@ -2922,3 +2922,176 @@ body {
     scroll-margin-top: 5rem;
   }
 }
+
+/* R18.23 — targeted profile heading contrast fix */
+#about .profile-copy-heading {
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   PHASE 5Z-R19.5 — PREMIUM PROFILE CSS ISOLATION
+   Purpose: isolate the redesigned #about profile section
+   from the legacy light-editorial #about rules above.
+   ========================================================= */
+
+#about.premium-profile-section {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-top-color: rgba(255, 255, 255, .10) !important;
+}
+
+#about.premium-profile-section h2,
+#about.premium-profile-section h3,
+#about.premium-profile-section p,
+#about.premium-profile-section span,
+#about.premium-profile-section strong,
+#about.premium-profile-section small {
+  color: inherit !important;
+}
+
+#about.premium-profile-section .premium-profile-heading {
+  color: #ffffff !important;
+}
+
+#about.premium-profile-section .text-white {
+  color: #ffffff !important;
+}
+
+#about.premium-profile-section .text-white\/45 {
+  color: rgba(255, 255, 255, .45) !important;
+}
+
+#about.premium-profile-section .text-white\/35 {
+  color: rgba(255, 255, 255, .35) !important;
+}
+
+#about.premium-profile-section .text-white\/48 {
+  color: rgba(255, 255, 255, .48) !important;
+}
+
+#about.premium-profile-section .text-white\/55 {
+  color: rgba(255, 255, 255, .55) !important;
+}
+
+#about.premium-profile-section .text-white\/72 {
+  color: rgba(255, 255, 255, .72) !important;
+}
+
+#about.premium-profile-section .text-white\/80 {
+  color: rgba(255, 255, 255, .80) !important;
+}
+
+#about.premium-profile-section .text-amber-400 {
+  color: #fbbf24 !important;
+}
+
+#about.premium-profile-section .bg-\[\#111111\] {
+  background-color: #111111 !important;
+}
+
+#about.premium-profile-section .bg-\[\#151515\] {
+  background-color: #151515 !important;
+}
+
+#about.premium-profile-section .bg-\[\#181818\] {
+  background-color: #181818 !important;
+}
+
+#about.premium-profile-section .bg-\[\#0b0b0b\] {
+  background-color: #0b0b0b !important;
+}
+
+#about.premium-profile-section [class*="border-white"] {
+  border-color: rgba(255, 255, 255, .10) !important;
+}
+
+#about.premium-profile-section .border-amber-400 {
+  border-color: #fbbf24 !important;
+}
+
+#about.premium-profile-section .border-l {
+  border-left-color: rgba(251, 191, 36, .60) !important;
+}
+
+#about.premium-profile-section .border-t {
+  border-top-color: rgba(251, 191, 36, .40) !important;
+}
+
+#about.premium-profile-section .border-white\/15 {
+  border-color: rgba(255, 255, 255, .15) !important;
+}
+
+#about.premium-profile-section .border-white\/20 {
+  border-color: rgba(255, 255, 255, .20) !important;
+}
+
+#about.premium-profile-section img {
+  display: block;
+  border-radius: 0 !important;
+}
+
+#about.premium-profile-section a {
+  border-radius: 0 !important;
+  text-transform: uppercase;
+}
+
+#about.premium-profile-section .shadow-2xl,
+#about.premium-profile-section .shadow-xl {
+  box-shadow: none;
+}
+
+#about.premium-profile-section .premium-profile-heading span {
+  color: rgba(255, 255, 255, .45) !important;
+}
+
+@media (max-width: 640px) {
+  #about.premium-profile-section p {
+    line-height: inherit !important;
+  }
+}
+
+
+/* PHASE 5Z-R21 — MIGUEL LECHON TECHNOLOGY ICONS */
+.dark .project-tech-logo-flask {
+  filter: invert(1);
+}
+
+
+.project-tech-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  padding-inline: 0.75rem;
+  white-space: nowrap;
+}
+
+.project-tech-icon img,
+.project-tech-icon svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  object-fit: contain;
+}
+
+.project-tech-icon img {
+  display: block;
+}
+
+.project-tech-responsive svg {
+  opacity: 0.72;
+}
+
+@media (max-width: 640px) {
+  .project-tech-icon {
+    gap: 0.45rem;
+    padding-inline: 0.65rem;
+  }
+
+  .project-tech-icon img,
+  .project-tech-icon svg {
+    width: 17px;
+    height: 17px;
+    flex-basis: 17px;
+  }
+}

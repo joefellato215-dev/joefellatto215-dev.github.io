@@ -1389,6 +1389,42 @@
     }
   }
 
+
+  /* R20-D floating assistant controller */
+
+  const aiLauncher = $("#joefel-ai-launcher");
+  const aiWindow = $("#joefel-ai-window");
+  const aiClose = $("#joefel-ai-close");
+
+  const setAiWindowOpen = (open) => {
+    if (!aiLauncher || !aiWindow) return;
+
+    aiWindow.classList.toggle("is-open", open);
+    aiWindow.setAttribute("aria-hidden", String(!open));
+    aiLauncher.setAttribute("aria-expanded", String(open));
+
+    if (open) {
+      window.setTimeout(() => input?.focus(), 180);
+    } else {
+      aiLauncher.focus();
+    }
+  };
+
+  aiLauncher?.addEventListener("click", () => {
+    const open = aiWindow?.classList.contains("is-open");
+    setAiWindowOpen(!open);
+  });
+
+  aiClose?.addEventListener("click", () => {
+    setAiWindowOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && aiWindow?.classList.contains("is-open")) {
+      setAiWindowOpen(false);
+    }
+  });
+
   const form = $("#agentic-ai-form");
 
   const voiceButton = $("#agentic-ai-voice");
